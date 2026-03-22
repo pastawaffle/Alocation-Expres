@@ -1,0 +1,5 @@
+{
+  "name": "Autolock",
+  "description": "Automated Work Order allocation system for engineers based on cluster regions.",
+  "requestFramePermissions": []
+}

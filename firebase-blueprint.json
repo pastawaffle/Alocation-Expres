@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message sent between users in the chat box.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "The UID of the user who sent the message."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "The display name of the sender."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the message was sent."
+        }
+      },
+      "required": ["text", "senderId", "senderName", "timestamp"]
+    },
+    "SystemConfig": {
+      "title": "System Configuration",
+      "description": "Shared settings and data for all users of the Work Order Dashboard.",
+      "type": "object",
+      "properties": {
+        "headers": { "type": "array", "items": { "type": "string" } },
+        "fileName": { "type": "string" },
+        "exclusionFileName": { "type": "string" },
+        "excludedGenIds": { "type": "array", "items": { "type": "string" } },
+        "staffList": { "type": "array", "items": { "$ref": "StaffConfig" } },
+        "allocation": { "type": "object" },
+        "data": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "StaffConfig": {
+      "title": "Staff Configuration",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "cluster": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Global chat messages collection."
+    },
+    "/system/config": {
+      "schema": "SystemConfig",
+      "description": "Shared configuration and work order data for all users."
+    },
+    "/users/{userId}": {
+      "schema": "object",
+      "description": "User profiles and private data."
+    }
+  }
+}
